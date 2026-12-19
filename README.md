@@ -2,7 +2,6 @@
 
 **Tools & Skills:** `Google BigQuery` | `Standard SQL` | `Data Modeling` | `Window Functions` | `Sports Analytics`
 
-
 ## 📌 Project Overview
 This project analyzes **150+ years of international football history (1872–2026)** using **Google BigQuery**, focusing on the historical performance of the **Jordan National Football Team** ahead of the 2026–27 season. 
 
@@ -15,6 +14,31 @@ The analysis integrates three relational tables loaded into BigQuery under the `
 1. **`football.matches`** (`49,807` rows): Complete match history including dates, teams, scores, and tournaments (`1872-11-30` to `2026-09-30`).
 2. **`football.goals`** (`47,914` rows): Goal-level records detailing scorers, match minutes, penalties, and own goals.
 3. **`football.shootouts`** (`694` rows): Historical penalty shootout outcomes and winners.
+
+---
+
+## 🎯 Business & Analytical Questions Addressed
+
+### Part 1: Data Exploration & Normalization
+1. **Dataset Scope:** What are the total row counts across the `matches`, `goals`, and `shootouts` tables, and what date range does the data span?
+2. **Team-Level Modeling & Audit:** How can we restructure match-level records into a clean, normalized `team_matches` view (one row per team per match) and verify its integrity?
+
+### Part 2: Jordan's Historical Performance
+3. **All-Time Record:** What is Jordan's overall record (matches played, wins, draws, losses, goals scored/conceded, and win percentage)?
+4. **Performance Trajectory:** Has Jordan's win rate improved over time when broken down by decade?
+5. **Frequent Rivals:** Which opponents has Jordan faced at least 10 times, and what is the head-to-head record against each?
+6. **Record Victories:** What are Jordan's top five largest winning margins in international football?
+
+### Part 3: Tournament Deep Dive & Data Quality
+7. **2023 AFC Asian Cup Run:** How did Jordan perform match-by-match during the 2023 Asian Cup (played in 2024), and what was their cumulative goal progression?
+8. **2026 FIFA World Cup Debut:** What are the full goal-by-goal details (scorers, minutes, penalties, own goals) across all matches played by Jordan at the 2026 World Cup?
+9. **Data Completeness Audit:** Can we reliably build an all-time top scorers ranking for Jordan from this dataset, or are historical scorer records missing?
+
+### Part 4: 2026 World Cup Benchmarking & Advanced Analytics
+10. **Offensive Benchmarking:** Which teams at the 2026 FIFA World Cup scored more goals per match than the tournament's team average?
+11. **Golden Boot Race:** Who finished in the top three scoring ranks at the 2026 World Cup (accounting for ties)?
+12. **Annual Scoring Trends (2015–2026):** How many goals has Jordan scored each year since 2015, including year-over-year changes and running totals?
+13. **Penalty Shootout Analysis:** What is Jordan's all-time penalty shootout record, and which national team holds the world record for shootout wins?
 
 ---
 
@@ -40,7 +64,7 @@ The analysis integrates three relational tables loaded into BigQuery under the `
 * **2026 FIFA World Cup:** Analyzed all **11 goals** scored across Jordan's three debut World Cup group-stage matches, and benchmarked all 48 participating nations—identifying **22 teams** that scored above the tournament's average goals-per-match rate (led by Germany and the Netherlands at **2.75 goals/match**).
 
 ### 3. Data Completeness Audit
-* **Scorer Coverage Limitation:** Out of **321 matches** in which Jordan scored at least one goal, **240 matches** lack individual scorer records in the `goals` table. Consequently, building a reliable all-time top-scorers ranking from this dataset alone is not recommended without external data enrichment.
+* **Scorer Coverage Limitation:** Out of **321 matches** in which Jordan scored at least one goal, **240 matches** lack individual scorer records in the `goals` table. Consequently, building a reliable all-time top scorers ranking from this dataset alone is not recommended without external data enrichment.
 
 ---
 
